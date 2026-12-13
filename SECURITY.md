@@ -1,22 +1,49 @@
-# Security
+# Security Policy
 
-Only the latest version (4.x) receives fixes.
+## Supported Versions
 
-Report a vulnerability privately to internatesupport@gmail.com, with the steps to reproduce it.
+Only the latest deployed version (V3) receives security updates.  
+The repository's `main` branch is always synchronized with the production deployment.
 
-## Measures in place
+| Version | Supported |
+|---------|-----------|
+| V3 (latest) | ✅ |
+| V2 | ❌ (maintained for reference only) |
+| V1 | ❌ |
 
-- Passwords and recovery codes are stored hashed; sessions use HttpOnly cookies.
-- The server listens on localhost only, unless started with `--reseau`.
-- Host and Origin checks plus a required header on every write (CSRF, DNS rebinding).
-- Strict Content Security Policy, no inline scripts; user content is never inserted as raw HTML.
-- Access rights are checked on the server for every course, class, file and comment.
-- Uploads are limited to an allow-list of formats, 25 MB per file; they are served with `nosniff` and a sandboxing Content Security Policy, so they can never run scripts on the site.
-- Very common passwords are refused at sign-up and on password change.
-- Sign-ups are rate-limited per address in network mode; logins, recovery codes and class codes are rate-limited too, and the limiters cannot grow without bound.
-- Every response carries protective headers (`X-Frame-Options`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `Permissions-Policy`, `Referrer-Policy`).
-- Slow-connection attacks are cut short by header and request timeouts.
+## Reporting a Vulnerability
 
-## Known limit
+If you discover a security vulnerability in Internate, please report it privately:
 
-Network mode uses plain HTTP: use it only on a network you trust.
+- **Email:** internatesupport@gmail.com
+- **Contact form:** https://internate.web.app/contact.html
+
+We will acknowledge receipt within 48 hours and aim to resolve critical issues within 7 days.
+
+## What to include
+
+- A clear description of the vulnerability
+- Steps to reproduce (if applicable)
+- Any relevant screenshots or logs
+
+## Scope
+
+The following are in scope:
+- Firebase Authentication bypass
+- Firestore unauthorized data access
+- XSS or injection vulnerabilities
+- Session hijacking
+
+The following are out of scope:
+- API keys exposed in client-side code (Firebase API keys are designed to be public by design — security relies on Firestore rules and App Check)
+- Phishing attacks requiring user interaction
+- Rate-limiting issues
+
+## Security measures in place
+
+- **Firestore Security Rules** restrict read/write access per collection
+- **Firebase Authentication** handles user identity (email/password + Google)
+- **Input sanitization** via `escapeHtml()` on all user-generated content
+- **No tracking scripts**, analytics, or third-party cookies
+- **Service Worker** with cache-first strategy for offline resilience
+- **Content Security Policy** respected via Firebase Hosting defaults
