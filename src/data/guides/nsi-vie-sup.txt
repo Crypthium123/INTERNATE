@@ -1,0 +1,442 @@
+@python
+* Variable : un nom qui garde une valeur
+* Boucle for : on sait combien de fois répéter
+* Boucle while : on répète tant qu'une condition est vraie
+* Fonction : un bloc réutilisable, avec `return` pour renvoyer un résultat
+* Liste : `l[0]` est le premier élément, `l[-1]` le dernier
++ Lis la consigne et écris un exemple d'entrée et de sortie.
++ Écris l'algorithme en français.
++ Code une petite partie, lance, corrige, continue.
++ Teste les cas bizarres : liste vide, zéro, négatif.
+= `[x**2 for x in range(4)]` donne `[0, 1, 4, 9]`.
+! `=` affecte, `==` compare.
+! `range(5)` s'arrête à 4.
+? `len([1, 2, 3])` vaut | 3 | 2 | 6 | 4
+? `7 // 2` vaut | 3 | 3,5 | 1 | 4
+? `7 % 2` vaut | 1 | 3 | 0 | 3,5
+? `"ab" * 3` donne | "ababab" | une erreur | "ab3" | "aabb"
+? Une fonction sans `return` renvoie | None | 0 | False | une erreur
+? `[1,2,3][1]` vaut | 2 | 1 | 3 | une erreur
+@codeur
+* Pas à pas : on voit la ligne exécutée et la valeur de chaque variable
+* Tortue : `forward(100)` avance, `left(90)` tourne
+* Boucle : répéter `4` fois « avancer, tourner de 90° » dessine un carré
++ Choisis un exemple et lance-le pas à pas.
++ Avant chaque pas, devine ce qui va changer.
++ Modifie un nombre et regarde la différence.
+= Un polygone à $n$ côtés : tourne de $\dfrac{360}{n}$ degrés.
+! L'indentation compte : elle dit ce qui est dans la boucle.
+? Pour un triangle équilatéral, la tortue tourne de | 120° | 60° | 90° | 180°
+? Pour un hexagone, elle tourne de | 60° | 120° | 45° | 72°
+? Une fonction qui s'appelle elle-même est | récursive | itérative | infinie | globale
+? Il manque un cas d'arrêt : le programme | ne s'arrête pas | va plus vite | saute la fonction | renvoie 0
+@sql
+* Table : des lignes et des colonnes
+* Clé primaire : elle identifie chaque ligne
+* Clé étrangère : elle renvoie à une autre table
+* SELECT … FROM … WHERE : choisir des colonnes, une table, une condition
+* JOIN … ON : relier deux tables
++ Repère les colonnes demandées : SELECT.
++ Repère la ou les tables : FROM et JOIN.
++ Écris les conditions : WHERE.
++ Trie ou regroupe : ORDER BY, GROUP BY.
+= `SELECT nom FROM eleves WHERE age > 16 ORDER BY nom`
+! Un UPDATE ou un DELETE sans WHERE touche toutes les lignes.
+? Pour enlever les doublons, on écrit | DISTINCT | UNIQUE | GROUP | LIMIT
+? Pour compter les lignes, on écrit | COUNT(*) | SUM(*) | TOTAL | LEN
+? `LIKE 'A%'` trouve ce qui | commence par A | finit par A | contient A | vaut A%
+? Pour ajouter une ligne, on utilise | INSERT INTO | UPDATE | ADD ROW | CREATE
+? HAVING filtre | les groupes | les lignes | les colonnes | les tables
+@web
+* HTML : la structure, avec des balises
+* CSS : l'apparence, avec des règles
+* Sélecteur : `.nom` pour une classe, `#nom` pour un identifiant
+* Boîte : contenu, padding, bordure, marge
++ Écris d'abord le HTML, sans couleur.
++ Ajoute des classes.
++ Mets en forme avec le CSS, une règle à la fois.
+! N'oublie pas de fermer tes balises.
+? Un lien s'écrit avec la balise | `<a>` | `<link>` | `<href>` | `<url>`
+? `.menu` sélectionne | une classe | un identifiant | une balise | un fichier
+? L'espace à l'intérieur de la bordure est | le padding | la marge | le gap | le border
+? Le titre le plus important est | `<h1>` | `<h6>` | `<title>` | `<top>`
+@bases
+* Binaire : base 2, chaque rang vaut le double du précédent
+* Hexadécimal : base 16, de 0 à F
+* Octet : 8 bits, de 0 à 255
+* Complément à deux : pour les négatifs, on inverse les bits puis on ajoute 1
++ Vers le binaire : divise par 2, garde les restes, lis-les à l'envers.
++ Vers le décimal : additionne les puissances de 2.
++ Entre binaire et hexa : groupe par 4 bits.
+= $13=8+4+1=1101_2=D_{16}$
+! $0{,}1$ n'a pas d'écriture exacte en binaire : `0.1 + 0.2` ne vaut pas tout à fait 0.3.
+? $1010_2$ vaut | 10 | 8 | 12 | 1010
+? $FF_{16}$ vaut | 255 | 256 | 15 | 1515
+? Sur 4 bits en complément à deux, $1111$ vaut | $-1$ | 15 | $-7$ | 0
+? Avec 8 bits, on code | 256 valeurs | 8 valeurs | 128 valeurs | 255 valeurs
+? $2A_{16}$ vaut | 42 | 32 | 210 | 26
+@logique
+* ET : vrai si les deux sont vrais
+* OU : vrai si au moins un est vrai
+* XOR : vrai si un seul est vrai
+* De Morgan : non(A et B) = non A ou non B
++ Écris toutes les combinaisons : $2^n$ lignes pour $n$ variables.
++ Remplis une colonne par opération, des parenthèses vers l'extérieur.
++ Compare les colonnes pour prouver une égalité.
+! Le OU logique accepte les deux en même temps.
+? Avec 3 variables, la table a | 8 lignes | 6 lignes | 9 lignes | 3 lignes
+? 1 XOR 1 vaut | 0 | 1 | 2 | indéfini
+? non(A ou B) vaut | non A et non B | non A ou non B | A et B | A ou non B
+? A ou (A et B) vaut | A | B | A et B | 1
+@tris
+* Tri par sélection : chercher le plus petit et le mettre devant
+* Tri par insertion : insérer chaque carte à sa place, comme aux cartes
+* Tri fusion : couper en deux, trier, fusionner, en $n\log n$
+* Complexité : comment le temps grandit avec la taille
++ Regarde l'animation lentement une fois.
++ Refais le tri à la main sur 5 nombres.
++ Compte les comparaisons.
+= 1000 éléments : environ 500 000 comparaisons pour un tri par sélection, 10 000 pour un tri fusion.
+! La recherche dichotomique ne marche que sur une liste triée.
+? Le tri par insertion est rapide quand la liste est | presque triée | inversée | très longue | aléatoire
+? La recherche dichotomique sur 1000 éléments demande au plus | 10 essais | 500 essais | 1000 essais | 100 essais
+? La complexité du tri par sélection est | $n^2$ | $n$ | $n\log n$ | $\log n$
+? Le tri fusion utilise | diviser pour régner | le hasard | une pile de cartes | une recherche
+@chiffre
+* César : on décale chaque lettre du même nombre
+* Vigenère : le décalage change selon une clé
+* Symétrique : la même clé chiffre et déchiffre
+* Asymétrique : une clé publique chiffre, une clé privée déchiffre
++ Essaie les 25 décalages de César.
++ Compte les lettres : en français, la plus fréquente est le E.
++ Pour Vigenère, cherche la longueur de la clé.
+! Un code secret n'est pas une preuve d'identité : il faut aussi une signature.
+? César décalé de 3 : A devient | D | C | X | E
+? RSA est un chiffrement | asymétrique | symétrique | par décalage | sans clé
+? HTTPS utilise | les deux types de chiffrement | seulement César | aucun | seulement RSA
+? Le point faible de César est | son petit nombre de clés | sa lenteur | sa clé publique | sa longueur
+@ip
+* Adresse IPv4 : quatre nombres de 0 à 255
+* Masque : il sépare la partie réseau et la partie machine
+* /24 : les 24 premiers bits sont le réseau
+* Machines possibles : $2^{32-n}-2$
++ Écris le masque en binaire.
++ Fais un ET entre l'adresse et le masque : c'est le réseau.
++ Mets tous les bits machine à 1 : c'est l'adresse de diffusion.
+= 192.168.1.37/24 : réseau 192.168.1.0, diffusion 192.168.1.255, 254 machines.
+! Deux machines ne se parlent directement que si elles ont le même réseau.
+? Un /24 contient | 254 machines | 256 machines | 24 machines | 1024 machines
+? 127.0.0.1 désigne | ta propre machine | le routeur | Internet | une imprimante
+? Le service qui traduit un nom en adresse est | le DNS | le DHCP | le NAT | le TCP
+? Le masque de /16 est | 255.255.0.0 | 255.0.0.0 | 255.255.255.0 | 255.255.16.0
+@motnsi
++ Pour chaque mot, donne un exemple de programme.
+? Une structure où le dernier arrivé sort le premier est | une pile | une file | un arbre | un graphe
+? Chercher en coupant en deux, c'est | la dichotomie | la récursivité | le parcours | la fusion
+? Un arbre où chaque nœud a au plus deux enfants est | binaire | équilibré | complet | orienté
+? Le protocole qui vérifie que tout est arrivé est | TCP | UDP | IP | DNS
+? Un processus est | un programme en cours d'exécution | un fichier | un composant | une mémoire
+@vma
+* VMA : la vitesse à laquelle tu consommes le plus d'oxygène
+* Endurance : 65 à 75 % de la VMA, tu peux parler
+* Seuil : 80 à 90 %, tu parles difficilement
+* Fractionné : 95 à 110 %, par petites séries
++ Mesure ta VMA avec un test sur 6 minutes : distance en mètres divisée par 100.
++ Calcule tes allures.
++ Échauffe-toi 15 minutes avant toute séance rapide.
++ Alterne : une séance rapide, puis deux tranquilles.
+= 1500 m en 6 minutes : VMA de 15 km/h.
+! Mal dans la poitrine, vertige : arrête-toi et préviens un adulte.
+? 1400 m en 6 min donnent une VMA de | 14 km/h | 12 km/h | 16 km/h | 23 km/h
+? À 12 km/h, on court un kilomètre en | 5 min | 12 min | 6 min | 4 min
+? Le footing de récupération se fait à environ | 65 % de la VMA | 100 % | 90 % | 30 %
+? Le 30/30 se court environ à | 100 % de la VMA | 60 % | 75 % | 50 %
+@lievre
+* Allure régulière : le meilleur moyen de battre son record
+* Partir trop vite : on paie la fin
++ Choisis une allure que tu peux tenir.
++ Suis le lièvre pendant la première moitié.
++ Accélère sur le dernier tiers si tu te sens bien.
+! Un demi-fond ne se gagne pas au premier tour, mais il s'y perd.
+? Sur une piste de 400 m, 1500 m font | 3 tours et 300 m | 4 tours | 3 tours | 3 tours et demi
+? Courir 400 m en 1 min 36 revient à | 15 km/h | 12 km/h | 18 km/h | 10 km/h
+? La meilleure stratégie sur 1500 m est | une allure régulière | un sprint au départ | marcher au milieu | changer sans cesse
+@sante
+* Fréquence maximale : environ 220 moins l'âge
+* Fréquence de repos : le matin, allongé
+* Réserve cardiaque : maximum moins repos
++ Prends ton pouls au repos trois matins de suite.
++ Calcule tes zones.
++ Compare ton pouls 1 minute après l'effort : plus il baisse vite, mieux c'est.
+! Ces chiffres sont des moyennes : seul un médecin peut donner les tiens.
+? À 16 ans, la fréquence maximale théorique est de | 204 | 220 | 180 | 160
+? Un sportif entraîné a un pouls au repos | plus bas | plus haut | identique | irrégulier
+? L'échauffement sert à | préparer le cœur et les muscles | se fatiguer | gagner du temps | maigrir
+@intervalles
++ Choisis un format : 30/30 pour la VMA, 20/10 pour le tabata, 40/20 pour le renforcement.
++ Échauffe-toi 10 minutes.
++ Garde la même vitesse à la première et à la dernière répétition.
+! Deux séances de fractionné par semaine suffisent.
+? Le tabata, c'est | 20 s d'effort, 10 s de repos | 30 s et 30 s | 1 min et 1 min | 10 s et 20 s
+? Un bon gainage garde le dos | plat | creusé | rond | tordu
+@perfs
++ Note chaque séance, même mauvaise.
++ Compare-toi à toi-même, pas aux autres.
++ Fixe un objectif proche : 2 % de mieux en un mois.
+@equipes
++ Entre les noms, puis tire au sort.
++ Utilise le tableau de matchs pour que tout le monde joue autant.
+@oeuvre
+* Nature : peinture, sculpture, photo, film
+* Composition : lignes, plans, point de fuite
+* Cadrage : plan d'ensemble, gros plan, plongée, contre-plongée
+* Lumière : naturelle ou artificielle, douce ou contrastée
++ Présente : auteur, titre, date, technique, lieu.
++ Décris ce que tout le monde voit, sans interpréter.
++ Analyse : formes, couleurs, lumière, composition.
++ Interprète : quel effet, quel message, quel contexte ?
++ Donne ton avis en une phrase.
+= « Le clair-obscur isole les visages, ce qui dramatise la scène. » On part du procédé, on finit par l'effet.
+! Décrire n'est pas analyser : demande-toi toujours « pour quel effet ? ».
+? Une contre-plongée rend le sujet | imposant | fragile | flou | lointain
+? Le clair-obscur joue sur | les contrastes de lumière | les couleurs vives | la perspective | le mouvement
+? Le point de fuite sert à | donner de la profondeur | choisir les couleurs | signer | encadrer
+? Des couleurs complémentaires sont | opposées sur le cercle | voisines | identiques | grises
+@tableaux
++ Associe chaque œuvre à un détail que toi seul remarques.
++ Classe-les par mouvement, puis par date.
+? Les impressionnistes peignent surtout | la lumière et l'instant | des scènes bibliques | des formes géométriques | des rêves
+? Guernica dénonce | un bombardement | une épidémie | l'esclavage | la pauvreté
+? Le pop art s'inspire de | la publicité et la consommation | la nature | l'Antiquité | la religion
+? Le cubisme montre un objet | sous plusieurs angles | flou | en mouvement | dans l'ombre
+@friseart
+? Quel ordre est juste ? | Renaissance, baroque, romantisme, impressionnisme | baroque, Renaissance, cubisme | romantisme, Renaissance, baroque | impressionnisme, baroque, pop art
+? Le surréalisme date | des années 1920 | du XVIIe siècle | de 1850 | des années 1980
+? Le romantisme se situe | dans la première moitié du XIXe siècle | au XVIe siècle | au XXe siècle | dans l'Antiquité
+@motsarts
+? Une nature morte représente | des objets | un cadavre | un paysage | une bataille
+? Un travelling est | un déplacement de caméra | un montage | un son | un cadrage fixe
+? Le tempo désigne | la vitesse | la hauteur | le volume | l'instrument
+? Une fresque est peinte sur | un mur | une toile | du bois | du papier
+@palette
+* Couleurs primaires : cyan, magenta et jaune en peinture
+* Complémentaires : opposées sur le cercle, elles se renforcent
+* Analogues : voisines, elles sont douces ensemble
++ Choisis une couleur principale.
++ Ajoute un neutre, puis un accent.
++ Vérifie que le texte se lit bien.
+= Règle 60/30/10 : 60 % de fond, 30 % de secondaire, 10 % d'accent.
+! Trop de couleurs vives se battent entre elles.
+? La complémentaire du bleu est | l'orange | le vert | le violet | le jaune
+? Une harmonie calme utilise des couleurs | voisines | opposées | toutes vives | au hasard
+@notes
+* Clé de sol : la deuxième ligne est un sol
+* Clé de fa : la quatrième ligne est un fa
+* Ronde, blanche, noire, croche : 4, 2, 1 et un demi temps
+* Dièse : un demi-ton plus haut. Bémol : un demi-ton plus bas
++ Repère le sol ou le fa de la clé.
++ Compte de ligne en interligne.
++ Entraîne-toi 2 minutes par jour.
+= En clé de sol, les lignes de bas en haut : mi, sol, si, ré, fa.
+! Une note sur une ligne supplémentaire : compte depuis la portée.
+? En clé de sol, les interlignes sont | fa, la, do, mi | mi, sol, si, ré | do, mi, sol, si | la, do, mi, sol
+? Une blanche dure | 2 temps | 1 temps | 4 temps | un demi temps
+? Entre mi et fa, il y a | un demi-ton | un ton | deux tons | une octave
+? Une gamme majeure contient | 7 notes différentes | 5 notes | 12 notes | 8 notes différentes
+@musique
+* Tempo : en battements par minute
+* Accord majeur : fondamentale, plus 4 demi-tons, plus 3 : il sonne joyeux
+* Accord mineur : fondamentale, plus 3, plus 4 : il sonne triste
+* Mesure à 4 temps : 16 cases, une croche sur deux
++ Pose la grosse caisse sur les temps 1 et 3.
++ Ajoute la caisse claire sur les temps 2 et 4.
++ Remplis avec le charleston.
++ Termine par la basse et la mélodie.
+= Do majeur : do, mi, sol. La mineur : la, do, mi.
+! Laisse du silence : c'est lui qui donne le rythme.
+? La caisse claire tombe souvent sur | les temps 2 et 4 | les temps 1 et 3 | tous les temps | aucun
+? Do, mi bémol, sol est un accord | mineur | majeur | diminué | faux
+? 120 battements par minute font un temps de | 0,5 s | 1 s | 2 s | 0,12 s
+? Une octave contient | 12 demi-tons | 8 demi-tons | 7 demi-tons | 10 demi-tons
+@metronome
++ Commence à une vitesse où tu ne fais aucune faute.
++ Monte de 5 en 5.
++ Travaille le passage difficile seul, puis remets-le dans le morceau.
+@mental
+* Centre : le sujet, en un mot
+* Branches : les grandes idées, quatre à six
+* Mots-clés : un ou deux mots, jamais une phrase
++ Écris le sujet au centre.
++ Ajoute les grandes parties du cours de mémoire.
++ Ouvre le cours et complète dans une autre couleur : c'est ce que tu ne savais pas.
++ Refais-la sans regarder deux jours plus tard.
+! Recopier le cours en forme d'arbre ne sert à rien : il faut chercher dans sa tête.
+@defi
++ Vise la régularité : une partie par jour.
++ Après la partie, regarde tes erreurs et fais-en des fiches.
+@grandoral
+* Durée : 20 minutes de préparation, 10 minutes d'exposé, 10 minutes d'échange
+* Exposé : debout, sans notes
+* Échange : le jury vérifie que tu comprends vraiment
++ Accroche : une question, un chiffre, une anecdote.
++ Annonce ta question et ton plan.
++ Deux ou trois parties, une idée chacune, un exemple.
++ Réponds clairement à la question, puis ouvre.
+= « Vous avez tous déjà reçu un message suspect. Comment l'intelligence artificielle les repère-t-elle ? »
+! Ne récite pas : regarde le jury, fais des pauses.
+! Tu ne sais pas répondre ? Dis ce que tu sais et comment tu chercherais.
+? L'exposé dure | 10 minutes | 20 minutes | 5 minutes | 15 minutes
+? Pour l'exposé, on est | debout, sans notes | assis, avec ses notes | debout, avec un diaporama | assis, sans notes
+? Une bonne accroche | donne envie d'écouter | résume tout | présente ta vie | cite le programme
+@parcoursup
+* Projet motivé : 1500 caractères au maximum
+* Preuve : chaque qualité doit avoir un exemple
++ Pourquoi cette formation ? Cite quelque chose de précis : un cours, un projet.
++ Pourquoi toi ? Deux qualités, deux preuves.
++ Et après ? Un projet, même flou.
++ Fais relire par deux personnes.
+= « J'anime le club échecs depuis deux ans : j'y ai appris à expliquer simplement. » vaut mieux que « je suis pédagogue ».
+! N'envoie jamais la même lettre à deux écoles sans l'adapter.
+@mails
++ Objet court et précis.
++ Bonjour Madame, Monsieur, et le nom.
++ Une demande par mail, en trois phrases.
++ Remercie, signe avec ton nom et ta classe.
+! Relis-toi à voix haute, et n'écris pas après 22 h.
+@sources
+* Source primaire : l'original. Source secondaire : elle en parle
+* Plagiat : reprendre sans citer
++ Note la source au moment où tu la trouves.
++ Vérifie : qui écrit, quand, pourquoi ?
++ Cite entre guillemets, avec la page.
+! « Vu sur Internet » n'est pas une source.
+@ambiance
++ 25 minutes de travail, 5 de pause.
++ Téléphone dans une autre pièce.
++ Même son à chaque fois : ton cerveau comprend qu'on s'y met.
+@semestre
+* ECTS : les crédits, 30 par semestre, 180 pour une licence
+* UE : une unité d'enseignement, un groupe de matières
+* Compensation : une bonne UE rattrape une autre
+* Session 2 : les rattrapages
++ Entre tes UE avec leurs crédits.
++ Ajoute les notes au fur et à mesure.
++ Travaille d'abord la matière au plus fort coefficient.
+! Les règles changent d'une fac à l'autre : lis les modalités de contrôle.
+? Une année de licence vaut | 60 crédits | 30 crédits | 180 crédits | 120 crédits
+? Un master vaut | 120 crédits | 60 crédits | 180 crédits | 300 crédits
+@cornell
++ Pendant le cours : à droite, des phrases courtes.
++ Le soir : à gauche, une question en face de chaque idée.
++ En bas : deux phrases de résumé.
++ Cache la droite et réponds aux questions.
+! Relire n'est pas réviser : c'est se questionner qui fait retenir.
+@memoire
+* Problématique : une vraie question, pas un thème
+* Revue de littérature : ce que les autres ont déjà trouvé
+* Méthodologie : comment tu as cherché
++ Pars d'un étonnement, transforme-le en question.
++ Lis cinq articles récents et leurs bibliographies.
++ Fais valider ton plan avant d'écrire.
++ Écris l'introduction en dernier.
+! Sauvegarde ton texte à deux endroits différents.
+? Une bonne problématique est | une question précise | un thème large | un titre | une conclusion
+? L'introduction s'écrit plutôt | à la fin | au début | jamais | pendant les vacances
+@candidatures
++ Adapte la première phrase à chaque entreprise.
++ Relance après dix jours, poliment.
++ Prépare trois questions à poser en entretien.
+! Un CV tient sur une page.
+@budget
++ Note d'abord le loyer et les factures.
++ Garde 10 % pour les imprévus.
++ Vérifie tes droits : bourse, aide au logement, repas du Crous.
+@compta
+* Actif : ce que l'entreprise possède
+* Passif : d'où vient l'argent
+* Bilan : actif = passif, toujours
+* Fonds de roulement : ressources stables moins emplois stables
+* Amortissement : la perte de valeur d'un bien, répartie sur sa durée
++ Classe chaque élément : possédé ou dû, long ou court terme.
++ Vérifie que les totaux sont égaux.
++ Calcule FR, BFR, puis trésorerie = FR − BFR.
+= FR 12 000, BFR 7 000 : trésorerie 5 000.
+! Bénéfice ne veut pas dire argent en banque.
+? Le stock est | à l'actif | au passif | dans les charges | hors bilan
+? La trésorerie nette vaut | FR − BFR | FR + BFR | actif − passif | BFR − FR
+? Un matériel de 10 000 € sur 5 ans, en linéaire, s'amortit de | 2 000 € par an | 5 000 € par an | 500 € par an | 10 000 € la première année
+? Un emprunt bancaire se trouve | au passif | à l'actif | dans les produits | nulle part
+? 100 € HT avec une TVA à 20 % font | 120 € TTC | 80 € TTC | 102 € TTC | 200 € TTC
+@investir
+* VAN : la somme des flux actualisés moins l'investissement
+* TRI : le taux qui annule la VAN
+* Actualiser : ramener une somme future à sa valeur d'aujourd'hui
+* Seuil de rentabilité : charges fixes divisées par le taux de marge
++ Liste les flux année par année.
++ Choisis un taux d'actualisation.
++ VAN positive : le projet crée de la valeur.
+= 1000 € dans 2 ans à 5 % valent $\dfrac{1000}{1{,}05^2}=907$ € aujourd'hui.
+! Entre deux projets, la plus grande VAN prime sur le plus grand TRI.
+? Une VAN nulle veut dire que le projet rapporte | exactement le taux exigé | rien | une perte | le double
+? Quand le taux d'actualisation monte, la VAN | baisse | monte | ne change pas | double
+? Charges fixes 20 000 €, taux de marge 40 % : le seuil est | 50 000 € | 8 000 € | 28 000 € | 20 000 €
+? Le délai de récupération ignore | les flux d'après | l'investissement | les premières années | tout
+@strategie
+* SWOT : forces, faiblesses, opportunités, menaces
+* PESTEL : politique, économique, socioculturel, technologique, écologique, légal
+* Mix marketing : produit, prix, place, promotion
+* Segmentation : découper le marché en groupes
++ Interne d'abord : forces et faiblesses.
++ Externe ensuite : opportunités et menaces.
++ Croise : quelle force pour saisir quelle opportunité ?
++ Conclus par deux recommandations.
+! Une opportunité vient de l'extérieur : « lancer un produit » n'en est pas une.
+? Une nouvelle loi est | un facteur externe | une force | une faiblesse | un produit
+? Dans les 4 P, « Place » désigne | la distribution | le lieu du siège | le prix | la publicité
+? Le positionnement est | l'image voulue dans la tête du client | l'adresse | le prix de revient | le classement
+? Une marque connue est | une force | une opportunité | une menace | un segment
+@arret
+* Faits : seulement ceux qui comptent, au passé composé ou au présent
+* Procédure : qui assigne qui, et ce que dit chaque juge
+* Problème de droit : une question générale
+* Solution : ce que répond la Cour et pourquoi
+* Syllogisme : majeure (la règle), mineure (les faits), conclusion
++ Lis trois fois, surligne qui parle.
++ Qualifie les parties : vendeur, acheteur, pas Monsieur X.
++ Pose la question sans les noms.
++ Recopie l'attendu de principe.
+= Majeure : celui qui cause un dommage doit le réparer. Mineure : X a cassé la vitre. Conclusion : X doit la payer.
+! « La Cour rejette » : elle approuve la cour d'appel.
+? La mineure du syllogisme contient | les faits | la règle | la conclusion | la jurisprudence
+? Un arrêt de cassation | annule la décision | confirme la décision | rejuge les faits | renvoie en prison
+? Le problème de droit est | une question générale | un résumé des faits | la réponse de la Cour | une citation
+? Celui qui forme le pourvoi est | le demandeur au pourvoi | l'intimé | le procureur | le greffier
+@juridictions
+* Ordre judiciaire : litiges entre personnes et infractions
+* Ordre administratif : litiges avec l'administration
+* Appel : une seconde chance sur les faits et le droit
+* Cassation : seulement le droit
++ Qui est en face ? Une personne, l'État, un employeur ?
++ Que demande-t-on ? De l'argent, une peine, une annulation ?
++ Trouve le tribunal, puis le recours.
+! La Cour de cassation n'est pas un troisième degré : elle ne rejuge pas les faits.
+? Un crime est jugé par | la cour d'assises ou la cour criminelle | le tribunal de police | le conseil des prud'hommes | le tribunal administratif
+? Un salarié licencié saisit | le conseil de prud'hommes | le tribunal de commerce | le Conseil d'État | la cour d'assises
+? La plus haute juridiction administrative est | le Conseil d'État | la Cour de cassation | le Conseil constitutionnel | la Cour des comptes
+? Contester une amende pour excès de vitesse relève | du tribunal de police | de la cour d'assises | des prud'hommes | du tribunal de commerce
+@hasard
++ Tu hésites entre deux matières ? Lance le tirage et commence tout de suite.
++ Écoute ta réaction : si le résultat te déçoit, tu connais ta vraie réponse.
+
+@comprendre
+* Une bonne vidéo : courte (5 à 20 min), d’une chaîne qui explique, avec des exemples
+* Regarder activement : mettre pause, noter l’idée, reformuler avec ses mots
+* Vitesse : 1,25× ou 1,5× pour revoir, 1× pour découvrir
++ Écris ton sujet avec les mots du cours (« dérivée d’une fonction », pas « maths »).
++ Regarde la première vidéo en notant les moments importants.
++ Fais le quiz du résumé, puis transforme tes notes en fiches.
+= « La mitose » : une vidéo de 5 min, 4 notes minutées, 10 fiches pour réviser.
+! Regarder sans rien noter donne l’impression de comprendre, mais on retient peu.
+? Que faire pendant une vidéo pour bien retenir ? | Mettre pause et noter avec ses mots | La regarder deux fois en entier sans s’arrêter | La passer en 2× pour aller plus vite >> Reformuler soi-même oblige le cerveau à travailler : c’est ce qui fait retenir.
+? Quelle durée de vidéo est souvent la plus efficace pour réviser une notion ? | Entre 5 et 20 minutes | Plus de 2 heures | Moins de 30 secondes >> Assez pour expliquer avec des exemples, assez court pour rester concentré.
+? Après une vidéo, que faire pour vérifier qu’on a compris ? | Se tester avec un quiz ou des fiches | Relire le titre | Regarder une autre vidéo tout de suite >> Se tester (la récupération active) montre ce qui est vraiment su.

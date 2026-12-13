@@ -1,0 +1,119 @@
+/* Internate — outils */
+.deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start }
+.deux.g { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) }
+@media (max-width: 1100px) { .deux, .deux.g { grid-template-columns: minmax(0, 1fr) } }
+.pile-v { display: grid; gap: 20px; min-width: 0 }
+.grand-nombre { font-family: var(--titre); font-weight: 900; letter-spacing: -.06em; font-size: clamp(3rem, 2rem + 4vw, 5rem); line-height: 1; font-variant-numeric: tabular-nums }
+
+/* calculatrice */
+.calc-ecran { background: var(--fond); border: 2px solid transparent; border-radius: 20px; padding: 14px 18px; margin: 14px 0 }
+.calc-ecran input { width: 100%; background: none; border: 0; outline: none; text-align: right; font-size: 1.375rem; min-height: 44px; font-variant-numeric: tabular-nums }
+.calc-ecran output { display: block; text-align: right; font-size: 2.6rem; font-family: var(--titre); font-weight: 700; min-height: 1.4em; line-height: 1.4; overflow-x: auto; white-space: nowrap; font-variant-numeric: tabular-nums }
+.calc-ecran output.prev { color: var(--encre3); font-weight: 400 } .calc-ecran output.err { color: var(--rouge); font-size: 1.0625rem; white-space: normal }
+.calc-ecran:focus-within { border-color: var(--t) }
+.touches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px }
+.touches button { min-height: 56px; border-radius: 18px; background: var(--feuille2); font-weight: 600; font-size: 1.0625rem; text-align: center; transition: background .1s, transform .1s }
+.touches button:hover { background: var(--feuille3) } .touches button:active { transform: scale(.95) }
+.touches .chiffre { background: var(--feuille3); font-size: 1.1875rem } .touches .chiffre { font-family: var(--titre); font-size: 1.4rem } .touches .op { background: var(--c); color: #141417; font-size: 1.4rem } .touches .op:hover { background: color-mix(in srgb, var(--c), #fff 25%) } .touches .eg { background: var(--jaune); color: #141417; font-size: 1.5rem } .touches .eg:hover { background: #ffe074 } .touches .fn { font-size: .9375rem; font-weight: 500; color: var(--encre2) } .touches .raz { color: var(--rouge) }
+.touches button .i { margin: auto }
+.calc-hist { display: grid; gap: 2px; max-height: 420px; overflow-y: auto; margin-top: 8px }
+.calc-hist button { display: block; width: 100%; text-align: right; padding: 8px 12px; border-radius: 10px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere } .calc-hist button:hover { background: var(--bleu-voile) }
+.calc-hist span { display: block; font-size: .875rem; color: var(--encre3) }
+.courbe { width: 100%; height: 420px; border-radius: 20px; touch-action: none; cursor: grab; display: block; background: var(--fond) } .courbe:active { cursor: grabbing }
+.fonction { display: flex; align-items: center; gap: 10px } .fonction > i { width: 14px; height: 14px; border-radius: 50%; flex: none } .fonction .saisie { flex: 1 }
+
+/* convertisseur */
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px }
+.cats button { min-height: 40px; padding: 6px 16px; border-radius: 99px; background: var(--feuille); font-weight: 600; color: var(--encre2) } .cats button:hover { color: var(--encre); background: var(--bleu-voile) } .cats button[aria-pressed='true'] { background: var(--jaune); border-color: transparent; color: var(--sur-jaune); font-weight: 600 }
+.conv { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center }
+.conv .saisie.v { font-size: 1.75rem; font-weight: 600; min-height: 68px; font-variant-numeric: tabular-nums }
+.conv .champ { gap: 10px }
+.conv-table td:last-child { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600 } .conv-table td:last-child small { color: var(--encre3); font-weight: 400; font-size: .875rem; display: inline-block; min-width: 3em; text-align: left; margin-left: 8px }
+@media (max-width: 700px) { .conv { grid-template-columns: 1fr } .conv > .ico { justify-self: center; rotate: 90deg } }
+
+/* fiches et QCM */
+.paquets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 24px 18px }
+.paquet { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 200px; padding: 24px 24px 22px 44px; border-radius: 8px 22px 22px 8px; text-align: left; box-shadow: 7px 7px 0 -1px var(--panneau), 7px 7px 0 0 var(--c); transition: translate .2s var(--ease), rotate .2s var(--ease) }
+.paquet::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 20px; background: rgba(20, 20, 23, .18); border-radius: 8px 0 0 8px }
+.paquet:hover { translate: -2px -4px; rotate: -1deg } .paquet .etq { background: #fff; color: #141417 } .paquet .etq.jaune { background: #141417; color: #fff }
+.paquet h3 { font-family: var(--titre); font-weight: 800; letter-spacing: -.03em; font-size: 1.35rem; overflow-wrap: anywhere } .paquet p { color: var(--encre3); font-size: .9375rem } .paquet .etq { margin-top: auto; align-self: flex-start }
+.lignes-cartes { display: grid; gap: 8px }
+.ligne-carte { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: start } .ligne-carte textarea { min-height: 48px; field-sizing: content; resize: none }
+@media (max-width: 640px) { .ligne-carte { grid-template-columns: 1fr auto; padding-bottom: 12px; border-bottom: 1px solid var(--trait) } .ligne-carte > :nth-child(2) { grid-row: 2; grid-column: 1 } .ligne-carte > :nth-child(3) { grid-row: 1; grid-column: 2 } }
+.revision { max-width: 720px; margin: 0 auto }
+.fiche { display: block; width: 100%; height: min(400px, 50vh); min-height: 280px; perspective: 1500px; margin-top: 18px }
+.fiche > span { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s var(--ease) } .fiche.tourne > span { transform: rotateY(180deg) }
+.fiche .face { position: absolute; inset: 0; backface-visibility: hidden; display: grid; place-items: center; padding: 34px 28px; overflow-y: auto; border-radius: 30px; font-family: var(--titre); font-size: clamp(1.4rem, 1rem + 1.6vw, 2.25rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; text-align: center; background-color: #fff; color: #141417; box-shadow: var(--ombre); overflow-wrap: anywhere }
+.fiche .dos { transform: rotateY(180deg); background: var(--jaune); color: #141417 }
+.revision-actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; min-height: 52px; flex-wrap: wrap }
+.bilan { text-align: center; display: grid; justify-items: center; gap: 14px; padding: 40px 20px } .bilan h2 { font-family: var(--titre); font-weight: 800; letter-spacing: -.03em; font-size: 2rem }
+.note-copie { font-family: var(--titre); font-size: clamp(3.5rem, 10vw, 5.5rem); line-height: 1; background: var(--jaune); color: #141417; font-weight: 900; letter-spacing: -.05em; border-radius: 32px; rotate: -4deg; padding: 22px 34px 26px; display: inline-block }
+.question { display: grid; gap: 12px; padding: 18px; border-radius: 24px; background: var(--feuille) }
+.question .reps { display: grid; gap: 8px } .question .rep { display: flex; align-items: center; gap: 8px } .question .rep > input[type=checkbox]:checked { background-color: var(--vert-plein); border-color: var(--vert-plein) }
+.qcm-q { font-family: var(--titre); font-weight: 800; letter-spacing: -.03em; font-size: clamp(1.35rem, 1rem + 1.6vw, 1.9rem); line-height: 1.3; margin: 26px 0 22px; overflow-wrap: anywhere }
+.qcm-reps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.qcm-reps button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 108px; padding: 18px 22px; border-radius: 24px; background: var(--q); color: #141417; font-size: 1.1875rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; transition: scale .15s var(--ease), opacity .2s }
+.qcm-reps button:nth-child(1) { --q: #6d8dff } .qcm-reps button:nth-child(2) { --q: #ffd43b } .qcm-reps button:nth-child(3) { --q: #ff84c0 } .qcm-reps button:nth-child(4) { --q: #3ecf7f } .qcm-reps button:nth-child(5) { --q: #ff9646 } .qcm-reps button:nth-child(6) { --q: #b08cff }
+.qcm-reps button > span:nth-child(2) { min-width: 0; flex: 1 }
+.qcm-reps button:hover:not(:disabled) { scale: 1.02 } .qcm-reps button:disabled { opacity: .22; cursor: default } .qcm-reps button.juste, .qcm-reps button.faux { opacity: 1 }
+.qcm-reps .lettre { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #141417; color: #fff; font-family: var(--titre); font-weight: 800; font-size: 1.25rem; flex: none }
+.qcm-reps [aria-pressed='true'] { box-shadow: 0 0 0 4px var(--panneau), 0 0 0 8px var(--encre) } .qcm-reps button.juste { box-shadow: 0 0 0 4px var(--panneau), 0 0 0 8px var(--vert) } .qcm-reps button.faux { background: var(--feuille3); color: var(--encre); text-decoration: line-through 3px var(--rouge) }
+.qcm-reps button > .i { width: 30px; height: 30px; stroke-width: 3.5 } .qcm-reps .faux > .i { color: var(--rouge) }
+@media (max-width: 620px) { .qcm-reps { grid-template-columns: minmax(0, 1fr) } .qcm-reps button { min-height: 72px } }
+
+/* pomodoro */
+.horloge { --c: #ff6b5e; background: var(--c); color: #141417; --encre2: #26262b; --encre3: #26262b; text-align: center; padding: 38px 20px 34px; transition: background-color .4s } .horloge.pause { --c: #3ecf7f }
+.horloge .discret, .horloge .ico { color: #141417 } .horloge .ico:hover:not(:disabled) { background: rgba(20, 20, 23, .14); color: #141417 } .horloge .btn.plein { background: #141417; color: #fff } .horloge .btn.plein:hover:not(:disabled) { background: #000 }
+.horloge .choix { background: rgba(20, 20, 23, .13) } .horloge .choix button { color: #141417 } .horloge .choix [aria-pressed='true'] { background: #141417; color: #fff }
+.cadran { position: relative; width: min(340px, 78vw); aspect-ratio: 1; margin: 28px auto; display: grid; place-content: center }
+.cadran svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg } .cadran circle { fill: none; stroke: rgba(20, 20, 23, .14); stroke-width: 20 } .cadran circle + circle { stroke: #141417; stroke-linecap: round }
+.cadran .temps { font-family: var(--titre); font-weight: 900; letter-spacing: -.05em; font-size: clamp(3.6rem, 15vw, 5.4rem); line-height: 1; font-variant-numeric: tabular-nums } .cadran .phase { color: var(--encre2); margin-top: 10px }
+.horloge .rang { justify-content: center }
+.batons { display: flex; gap: 7px; justify-content: center; margin-top: 22px; min-height: 26px; align-items: center } .batons i { width: 4px; height: 24px; border-radius: 3px; background: #141417; rotate: 8deg }
+
+/* moyenne */
+.matiere { border-radius: 22px; background: var(--feuille); padding: 18px 20px } .matiere-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+.matiere-tete .saisie { width: auto; min-width: 0 } .matiere-tete .nom { flex: 1 1 160px; font-weight: 600 } .matiere-tete .coef { width: 76px; flex: none }
+.matiere-tete .moy { font-family: var(--titre); font-weight: 800; font-size: 1.5rem; min-width: 3.4em; text-align: right }
+.notes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center }
+.note-puce { display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; border-radius: 9px; background: var(--feuille3); font-weight: 600; font-variant-numeric: tabular-nums } .note-puce small { font-weight: 400; color: var(--encre2) } .note-puce .ico { width: 28px; height: 28px }
+.ajout-note { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center } .ajout-note .saisie { width: 74px; min-height: 38px; padding: 6px 10px }
+.ajout-note span { color: var(--encre3) }
+
+/* conjugueur */
+.conj-tete { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; margin: 26px 0 6px } .conj-tete h2 { font-family: var(--titre); font-weight: 800; letter-spacing: -.03em; font-size: 2.1rem }
+.temps-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 14px; margin-top: 14px }
+.temps-carte { background: var(--feuille); border-radius: 22px; padding: 16px 18px } .temps-carte h4 { color: var(--t); font-weight: 700; margin-bottom: 8px } .temps-carte li { padding: 2px 0 } .temps-carte li span { color: var(--encre3) }
+.mode-titre { font-family: var(--titre); font-weight: 800; letter-spacing: -.03em; font-size: 1.4rem; margin-top: 30px }
+.suggestions { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); background: var(--feuille2); border: 1px solid var(--trait2); border-radius: 12px; padding: 6px; box-shadow: var(--ombre2) } .suggestions button { display: block; width: 100%; padding: 8px 12px; border-radius: 8px } .suggestions button:hover, .suggestions button[aria-selected='true'] { background: var(--bleu-voile) }
+
+/* plan */
+.plan-ligne { display: flex; align-items: center; gap: 8px; border-radius: 10px; padding: 1px 0 } .plan-ligne .num-plan { font-weight: 800; color: var(--t); min-width: 2.2em; text-align: right; font-variant-numeric: tabular-nums; flex: none } .plan-ligne.n1 .num-plan { color: var(--bleu) } .plan-ligne.n2 .num-plan { color: var(--vert) }
+.plan-ligne input { flex: 1; min-width: 0; background: transparent; border: 0; border-radius: 8px; padding: 8px 10px; min-height: 42px; outline: none } .plan-ligne input:hover { background: var(--bleu-voile) } .plan-ligne input:focus { background: var(--fond); box-shadow: 0 0 0 2px var(--focus) } .plan-ligne.n0 input { font-family: var(--titre); font-weight: 700; font-size: 1.25rem }
+.plan-ligne .outils-ligne { display: flex; opacity: 0 } .plan-ligne:hover .outils-ligne, .plan-ligne:focus-within .outils-ligne { opacity: 1 } .plan-ligne .ico { width: 32px; height: 32px }
+@media (hover: none), (max-width: 720px) { .plan-ligne .outils-ligne { display: none } .plan-ligne:focus-within { flex-wrap: wrap } .plan-ligne:focus-within input { flex: 1 1 60% } .plan-ligne:focus-within .outils-ligne { display: flex; opacity: 1; width: 100%; justify-content: flex-end } }
+
+/* analyseur */
+.texte-zone { min-height: 380px; font-size: 1.0625rem; line-height: 1.7 }
+.mesures { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 18px } .mesures b { display: block; font-family: var(--titre); font-weight: 800; letter-spacing: -.03em; font-size: 1.75rem; line-height: 1.2 } .mesures span { color: var(--encre3); font-size: .9375rem }
+.barres { display: grid; gap: 7px; margin-top: 12px } .barres li { display: grid; grid-template-columns: 8.5em 1fr 2em; gap: 10px; align-items: center; font-size: .9375rem } .barres li > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .barres i { display: block; height: 12px; border-radius: 4px; background: var(--c) } .barres b { font-variant-numeric: tabular-nums; text-align: right }
+.piege { padding: 11px 12px; border-radius: 10px; width: 100%; display: block } .piege:hover { background: var(--bleu-voile) } .piege strong { color: var(--rouge); text-decoration: underline wavy 1px; text-underline-offset: 4px } .piege span { display: block; color: var(--encre2); font-size: .9375rem; margin-top: 2px }
+
+/* citations */
+.citation-jour { border-radius: 30px; padding: 36px 40px } .citation-jour .date { font-weight: 600; margin-bottom: 14px } .citation-jour .rang { margin-top: 26px } .citation-jour blockquote { font-family: var(--titre); font-weight: 800; letter-spacing: -.035em; font-size: clamp(1.8rem, 1rem + 3.4vw, 3.5rem); line-height: 1.05; text-wrap: balance } .citation-jour figcaption { margin-top: 16px; font-weight: 600 }
+.citations { display: grid; gap: 2px } .citation { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 18px 4px; border-top: 1px solid var(--trait) } .citation blockquote { font-size: 1.125rem; font-weight: 500 } .citation figcaption { color: var(--encre3); margin-top: 4px; font-size: .9375rem } .ico.fav[aria-pressed='true'] { background: transparent; color: #f5b400 } .ico.fav[aria-pressed='true'] .i { fill: currentColor }
+@media (max-width: 560px) { .citation-jour { padding: 26px 22px; border-radius: 24px } }
+
+/* tableau blanc */
+.tb { position: relative; display: flex; flex-direction: column; height: calc(100dvh - 190px); min-height: 420px; border-radius: 26px; overflow: hidden; background: #fdfdff }
+.tb-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 10px; background: var(--feuille); border-bottom: 1px solid var(--trait) } .tb-barre .sep { width: 1px; height: 26px; background: var(--trait2); margin: 0 5px }
+.tb-barre .couleur { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--trait2); background: var(--c); flex: none } .tb-barre .couleur[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--encre) }
+.tb-barre input[type=range] { width: 92px; accent-color: var(--bleu-plein) }
+.tb canvas { flex: 1; min-height: 0; width: 100%; touch-action: none; cursor: crosshair; max-width: none }
+.tb .tb-texte { position: absolute; border: 2px dashed #2742e0; background: rgba(255, 255, 255, .9); color: #111; outline: none; padding: 2px 6px; min-width: 120px; border-radius: 4px; font-family: var(--texte); resize: none; overflow: hidden; line-height: 1.25 }
+.focus .tb { height: calc(100dvh - 150px) }
+
+/* le résultat de la moyenne, en aplat */
+.carte:has(> .grand-nombre) { background: #3ecf7f; color: #141417; --encre2: #141417; --encre3: #141417 }
+.carte:has(> .grand-nombre) .grand-nombre { font-size: clamp(4.5rem, 3rem + 5vw, 7.5rem); line-height: .9 }
+.conv .saisie.v { font-family: var(--titre); font-weight: 800; letter-spacing: -.03em; font-size: 2.4rem; min-height: 84px }

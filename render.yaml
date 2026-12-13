@@ -1,0 +1,24 @@
+# Mise en ligne sur Render (render.com) : « New » → « Blueprint » → choisir ce dépôt.
+# Render construit le site, le sert en HTTPS et le relance à chaque push sur main.
+services:
+  - type: web
+    name: internate
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: INTERNATE_EN_LIGNE
+        value: "1"
+      # Ton email : le seul compte qui pourra devenir administrateur. À remplir sur Render.
+      - key: INTERNATE_ADMIN
+        sync: false
+    # Avec l'offre gratuite, les comptes et les cours sont effacés à chaque redémarrage du serveur.
+    # Pour les garder, passe à l'offre « starter », ajoute un disque et la variable INTERNATE_DATA=/var/data :
+    # disk:
+    #   name: donnees
+    #   mountPath: /var/data
+    #   sizeGB: 1
