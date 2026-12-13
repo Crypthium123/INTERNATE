@@ -1,0 +1,1 @@
+import"./app-C1iowKz3.js";import{m as e}from"./dom-BXACtJmH.js";document.body.append(e(`main`,{class:`perdu aplat t-jaune`},e(`p`,{class:`gros`,"aria-hidden":`true`},`04/20`),e(`h1`,{class:`h1`},`Hors sujet`),e(`p`,{class:``},`Cette page n’existe pas, ou plus.`),e(`a`,{class:`btn plein`,href:`/INTERNATE/`},`Revenir à l’accueil`)));
