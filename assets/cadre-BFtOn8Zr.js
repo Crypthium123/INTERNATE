@@ -1,0 +1,1 @@
+export{t as encadrer}from"./cadre-4kOa32q6.js";
